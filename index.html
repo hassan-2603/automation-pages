@@ -267,17 +267,26 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 3px;
-      min-width: 150px;
+      gap: 6px;
+      min-width: 175px;
+    }
+
+    .pnl-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
     }
 
     .pnl-tag {
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 1.5px 6px;
+      padding: 2px 6px;
       border-radius: 4px;
+      white-space: nowrap;
     }
 
     .pnl-tag.tag-live {
@@ -294,7 +303,7 @@
 
     .pnl-val {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -310,13 +319,6 @@
     .pnl-flat {
       color: var(--ink-muted);
       font-weight: 500;
-    }
-
-    .pnl-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--ink-muted);
-      white-space: nowrap;
     }
 
     tbody td {
@@ -1079,19 +1081,20 @@
 
             const pnlCell = row.querySelector('.pnl-cell');
             if (pnlCell) {
+              const lines = [];
               if (isLive) {
-                const cls = livePnl > 0.005 ? 'pnl-pos' : (livePnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
-                let html = `<span class="pnl-tag tag-live">Live P&amp;L</span><span class="pnl-val ${cls}">${formatSignedINR(livePnl)}</span>`;
-                if (hasBooked && Math.abs(bookedPnl) >= 0.01) {
-                  html += `<span class="pnl-sub">Booked: ${formatSignedINR(bookedPnl)}</span>`;
-                }
-                pnlCell.innerHTML = html;
-              } else if (hasBooked) {
-                const cls = bookedPnl > 0.005 ? 'pnl-pos' : (bookedPnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
-                pnlCell.innerHTML = `<span class="pnl-tag tag-booked">Booked P&amp;L</span><span class="pnl-val ${cls}">${formatSignedINR(bookedPnl)}</span>`;
-              } else {
-                pnlCell.innerHTML = '<span class="pnl-val pnl-flat">—</span>';
+                const liveCls = livePnl > 0.005 ? 'pnl-pos' : (livePnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
+                lines.push(
+                  `<div class="pnl-line"><span class="pnl-tag tag-live">Open MTM</span><span class="pnl-val ${liveCls}">${formatSignedINR(livePnl)}</span></div>`
+                );
               }
+              if (hasBooked) {
+                const bookedCls = bookedPnl > 0.005 ? 'pnl-pos' : (bookedPnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
+                lines.push(
+                  `<div class="pnl-line"><span class="pnl-tag tag-booked">Booked</span><span class="pnl-val ${bookedCls}">${formatSignedINR(bookedPnl)}</span></div>`
+                );
+              }
+              pnlCell.innerHTML = lines.length > 0 ? lines.join('') : '<span class="pnl-val pnl-flat">—</span>';
             }
           }
 
