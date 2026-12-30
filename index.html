@@ -183,6 +183,344 @@
       transform: translateY(-1px);
     }
 
+    .cal-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--forest);
+      border: 1px solid var(--forest);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(30, 77, 55, 0.16);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .cal-open-btn:hover {
+      background: #143827;
+      border-color: #143827;
+      transform: translateY(-1px);
+    }
+
+    /* Calendar P&L Modal */
+    .cal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .cal-backdrop.open {
+      display: flex;
+    }
+
+    .cal-modal {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+      padding: 24px 26px 26px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 16px;
+    }
+
+    .cal-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .cal-head p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .cal-close {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-soft);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .cal-close:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .cal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cal-tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cal-tab:hover {
+      border-color: var(--navy);
+      color: var(--ink);
+    }
+
+    .cal-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .cal-tab.tab-combined.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cal-month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cal-nav-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cal-nav-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .cal-month-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      min-width: 155px;
+      text-align: center;
+    }
+
+    .cal-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cal-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .cal-stat-k {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .cal-stat-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cal-grid-head {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cal-dow {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 4px 0;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cal-day {
+      min-height: 78px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.14s ease;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-day.has-trade {
+      cursor: pointer;
+    }
+
+    .cal-day.day-profit {
+      background: #edf7f1;
+      border-color: #b4dec5;
+    }
+
+    .cal-day.day-loss {
+      background: #fdf0f0;
+      border-color: #efc4c6;
+    }
+
+    .cal-day.selected {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+
+    .cal-day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .cal-day-trades {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .cal-day-pnl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .cal-detail {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: none;
+    }
+
+    .cal-detail.show {
+      display: block;
+    }
+
+    .cal-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .cal-detail-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .cal-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fbfaf7;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .cal-detail-row a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cal-detail-row a:hover {
+      text-decoration: underline;
+    }
+
     /* Risk / Reward (SL & Target) Cell */
     .rr-cell {
       display: flex;
@@ -719,6 +1057,10 @@
           <span class="total-label">Total Capital</span>
           <span class="total-val" id="total-capital">₹0</span>
         </div>
+        <button type="button" class="cal-open-btn" id="open-cal-btn">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Calendar P&amp;L</span>
+        </button>
       </div>
     </header>
 
@@ -961,6 +1303,84 @@
       <span>Capital values default to ₹0 and persist on the server once saved until you update them again.</span>
       <span id="sync-note">Hosted independently on Contabo · automation-pages</span>
     </footer>
+  </div>
+
+  <!-- Calendar P&L Modal -->
+  <div class="cal-backdrop" id="cal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cal-title">
+    <div class="cal-modal">
+      <div class="cal-head">
+        <div>
+          <h2 id="cal-title">Calendar P&amp;L — Booked Trades</h2>
+          <p>Only booked (closed) live trades per date across all strategies · Gross P&amp;L without charges</p>
+        </div>
+        <button type="button" class="cal-close" id="cal-close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="cal-tabs" id="cal-tabs">
+        <button type="button" class="cal-tab tab-combined active" data-cal-scope="combined">Combined (All 7)</button>
+        <button type="button" class="cal-tab" data-cal-scope="sensex_live">Sensex Live</button>
+        <button type="button" class="cal-tab" data-cal-scope="sensex_squeeze">Sensex Squeeze</button>
+        <button type="button" class="cal-tab" data-cal-scope="nifty_intraday">Nifty Intraday</button>
+        <button type="button" class="cal-tab" data-cal-scope="overnight_bullet">Overnight Bullet</button>
+        <button type="button" class="cal-tab" data-cal-scope="overnight_sensex_920">Overnight Sensex 9:20</button>
+        <button type="button" class="cal-tab" data-cal-scope="zero_to_hero">Zero to Hero</button>
+        <button type="button" class="cal-tab" data-cal-scope="intraday_option">Intraday Option</button>
+      </div>
+
+      <div class="cal-toolbar">
+        <div class="cal-month-nav">
+          <button type="button" class="cal-nav-btn" id="cal-prev-btn">‹ Prev</button>
+          <span class="cal-month-label" id="cal-month-label">—</span>
+          <button type="button" class="cal-nav-btn" id="cal-next-btn">Next ›</button>
+        </div>
+        <a class="site-link" id="cal-site-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+          <span id="cal-site-link-text">Open Website</span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="cal-stats">
+        <div class="cal-stat">
+          <div class="cal-stat-k">Monthly Booked P&amp;L</div>
+          <div class="cal-stat-v pnl-flat" id="cal-stat-total">₹0</div>
+        </div>
+        <div class="cal-stat">
+          <div class="cal-stat-k">Booked Days</div>
+          <div class="cal-stat-v" id="cal-stat-days">0</div>
+        </div>
+        <div class="cal-stat">
+          <div class="cal-stat-k">Win / Loss Days</div>
+          <div class="cal-stat-v" id="cal-stat-wl">0 / 0</div>
+        </div>
+        <div class="cal-stat">
+          <div class="cal-stat-k">Best Day</div>
+          <div class="cal-stat-v pnl-pos" id="cal-stat-best">—</div>
+        </div>
+        <div class="cal-stat">
+          <div class="cal-stat-k">Worst Day</div>
+          <div class="cal-stat-v pnl-neg" id="cal-stat-worst">—</div>
+        </div>
+      </div>
+
+      <div class="cal-grid-head">
+        <div class="cal-dow">Mon</div>
+        <div class="cal-dow">Tue</div>
+        <div class="cal-dow">Wed</div>
+        <div class="cal-dow">Thu</div>
+        <div class="cal-dow">Fri</div>
+        <div class="cal-dow">Sat</div>
+        <div class="cal-dow">Sun</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+
+      <div class="cal-detail" id="cal-detail">
+        <div class="cal-detail-head">
+          <span id="cal-detail-date">—</span>
+          <span id="cal-detail-total" class="pnl-val">₹0</span>
+        </div>
+        <div class="cal-detail-list" id="cal-detail-list"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1297,6 +1717,215 @@
 
       pollLiveStatus();
       setInterval(pollLiveStatus, 10000);
+
+      // Calendar P&L Modal Logic
+      const STRATEGY_META = {
+        sensex_live: { name: 'Sensex Live (AC- 47000S30)', url: 'https://sensex-frontend.vercel.app/' },
+        sensex_squeeze: { name: 'Sensex Squeeze (AC- 47000S24)', url: 'https://squeeze-frontendd.vercel.app/' },
+        nifty_intraday: { name: 'Nifty Intraday (AC- 47000S7)', url: 'https://squeeze-frontendd.vercel.app/' },
+        overnight_bullet: { name: 'Overnight Bullet (AC- 47000S34)', url: 'https://overnight-bullet-frontend.vercel.app/' },
+        overnight_sensex_920: { name: 'Overnight Sensex 9:20 (AC- 47000S35)', url: 'https://overnight-bullet-frontend.vercel.app/' },
+        zero_to_hero: { name: 'Zero to Hero (AC- 47000S36)', url: 'https://zero-hero-frontend.vercel.app/' },
+        intraday_option: { name: 'Intraday Option (AC- 47000S25)', url: 'https://option-intra-frontend.vercel.app/' }
+      };
+
+      const calBackdrop = document.getElementById('cal-backdrop');
+      const openCalBtn = document.getElementById('open-cal-btn');
+      const closeCalBtn = document.getElementById('cal-close-btn');
+      const calTabs = Array.from(document.querySelectorAll('.cal-tab'));
+      const calPrevBtn = document.getElementById('cal-prev-btn');
+      const calNextBtn = document.getElementById('cal-next-btn');
+      const calMonthLabel = document.getElementById('cal-month-label');
+      const calGrid = document.getElementById('cal-grid');
+      const calSiteLink = document.getElementById('cal-site-link');
+      const calSiteLinkText = document.getElementById('cal-site-link-text');
+      const calDetail = document.getElementById('cal-detail');
+      const calDetailDate = document.getElementById('cal-detail-date');
+      const calDetailTotal = document.getElementById('cal-detail-total');
+      const calDetailList = document.getElementById('cal-detail-list');
+
+      const nowIst = new Date(Date.now() + 5.5 * 3600 * 1000);
+      let calYear = nowIst.getUTCFullYear();
+      let calMonth = nowIst.getUTCMonth() + 1;
+      let calScope = 'combined';
+      let calPayload = null;
+      let calSelectedDate = null;
+
+      function monthKey(y, m) {
+        return `${y}-${String(m).padStart(2, '0')}`;
+      }
+
+      function formatCompactINR(num) {
+        const abs = Math.abs(num);
+        const sign = num > 0.005 ? '+' : (num < -0.005 ? '−' : '');
+        if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)}Cr`;
+        if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)}L`;
+        return formatSignedINR(num);
+      }
+
+      function renderCalendar() {
+        const dtTitle = new Date(Date.UTC(calYear, calMonth - 1, 1));
+        calMonthLabel.textContent = dtTitle.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+        if (calScope === 'combined') {
+          calSiteLink.style.display = 'none';
+        } else {
+          const meta = STRATEGY_META[calScope];
+          calSiteLink.href = meta.url;
+          calSiteLinkText.textContent = `Open ${meta.name.split(' (')[0]} Calendar`;
+          calSiteLink.style.display = 'inline-flex';
+        }
+
+        const dayMap = calPayload
+          ? (calScope === 'combined' ? (calPayload.combined || {}) : ((calPayload.strategies && calPayload.strategies[calScope]) || {}))
+          : {};
+
+        let sumPnl = 0;
+        let winDays = 0;
+        let lossDays = 0;
+        let best = null;
+        let worst = null;
+
+        for (const info of Object.values(dayMap)) {
+          const v = Number(info.pnl || 0);
+          sumPnl += v;
+          if (v >= 0) winDays += 1;
+          else lossDays += 1;
+          if (best === null || v > best) best = v;
+          if (worst === null || v < worst) worst = v;
+        }
+
+        applySignedPnl(document.getElementById('cal-stat-total'), sumPnl);
+        document.getElementById('cal-stat-days').textContent = String(winDays + lossDays);
+        document.getElementById('cal-stat-wl').textContent = `${winDays} / ${lossDays}`;
+        document.getElementById('cal-stat-best').textContent = best !== null ? formatCompactINR(best) : '—';
+        document.getElementById('cal-stat-worst').textContent = worst !== null ? formatCompactINR(worst) : '—';
+
+        const firstDow = (new Date(Date.UTC(calYear, calMonth - 1, 1)).getUTCDay() + 6) % 7; // Mon=0
+        const daysInMonth = new Date(Date.UTC(calYear, calMonth, 0)).getUTCDate();
+        const mk = monthKey(calYear, calMonth);
+
+        const cells = [];
+        for (let i = 0; i < firstDow; i++) {
+          cells.push('<div class="cal-day empty"></div>');
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${mk}-${String(d).padStart(2, '0')}`;
+          const info = dayMap[ds];
+          if (info) {
+            const v = Number(info.pnl || 0);
+            const cls = v >= 0 ? 'day-profit' : 'day-loss';
+            const pnlCls = v > 0.005 ? 'pnl-pos' : (v < -0.005 ? 'pnl-neg' : 'pnl-flat');
+            const selCls = calSelectedDate === ds ? ' selected' : '';
+            cells.push(
+              `<div class="cal-day has-trade ${cls}${selCls}" data-date="${ds}" title="${ds}: ${formatSignedINR(v)}">
+                <div class="cal-day-top"><span>${d}</span><span class="cal-day-trades">${info.trades}T</span></div>
+                <div class="cal-day-pnl ${pnlCls}">${formatCompactINR(v)}</div>
+              </div>`
+            );
+          } else {
+            cells.push(
+              `<div class="cal-day"><div class="cal-day-top"><span>${d}</span></div></div>`
+            );
+          }
+        }
+        calGrid.innerHTML = cells.join('');
+
+        calGrid.querySelectorAll('.cal-day.has-trade').forEach((el) => {
+          el.addEventListener('click', () => {
+            calSelectedDate = el.dataset.date;
+            renderCalendar();
+            renderDayDetail(calSelectedDate);
+          });
+        });
+
+        if (calSelectedDate && dayMap[calSelectedDate]) {
+          renderDayDetail(calSelectedDate);
+        } else {
+          calDetail.classList.remove('show');
+        }
+      }
+
+      function renderDayDetail(ds) {
+        if (!calPayload) return;
+        const comb = (calPayload.combined && calPayload.combined[ds]) || null;
+        if (calScope === 'combined' && comb && comb.breakdown) {
+          calDetailDate.textContent = `${ds} · Strategy Breakdown (Booked)`;
+          applySignedPnl(calDetailTotal, comb.pnl);
+          calDetailList.innerHTML = Object.entries(comb.breakdown)
+            .map(([sid, val]) => {
+              const meta = STRATEGY_META[sid] || { name: sid, url: '#' };
+              const cls = val > 0.005 ? 'pnl-pos' : (val < -0.005 ? 'pnl-neg' : 'pnl-flat');
+              return `<div class="cal-detail-row"><a href="${meta.url}" target="_blank" rel="noopener noreferrer">${meta.name} ↗</a><span class="pnl-val ${cls}">${formatSignedINR(val)}</span></div>`;
+            })
+            .join('');
+          calDetail.classList.add('show');
+        } else if (calScope !== 'combined') {
+          const info = calPayload.strategies && calPayload.strategies[calScope] && calPayload.strategies[calScope][ds];
+          if (!info) {
+            calDetail.classList.remove('show');
+            return;
+          }
+          const meta = STRATEGY_META[calScope];
+          calDetailDate.textContent = `${ds} · ${meta.name}`;
+          applySignedPnl(calDetailTotal, info.pnl);
+          const cls = info.pnl > 0.005 ? 'pnl-pos' : (info.pnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
+          calDetailList.innerHTML = `<div class="cal-detail-row"><a href="${meta.url}" target="_blank" rel="noopener noreferrer">Open ${meta.name} ↗</a><span class="pnl-val ${cls}">${formatSignedINR(info.pnl)} (${info.trades} booked)</span></div>`;
+          calDetail.classList.add('show');
+        }
+      }
+
+      async function loadCalendarMonth() {
+        calSelectedDate = null;
+        calGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--ink-muted);">Loading booked trades…</div>';
+        try {
+          const res = await fetch(`/api/calendar-pnl?month=${monthKey(calYear, calMonth)}`, { cache: 'no-store' });
+          if (res.ok) {
+            calPayload = await res.json();
+          }
+        } catch {
+          calPayload = null;
+        }
+        renderCalendar();
+      }
+
+      openCalBtn.addEventListener('click', () => {
+        calBackdrop.classList.add('open');
+        loadCalendarMonth();
+      });
+
+      closeCalBtn.addEventListener('click', () => calBackdrop.classList.remove('open'));
+      calBackdrop.addEventListener('click', (e) => {
+        if (e.target === calBackdrop) calBackdrop.classList.remove('open');
+      });
+
+      calTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calTabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          calScope = btn.dataset.calScope;
+          calSelectedDate = null;
+          renderCalendar();
+        });
+      });
+
+      calPrevBtn.addEventListener('click', () => {
+        calMonth -= 1;
+        if (calMonth < 1) {
+          calMonth = 12;
+          calYear -= 1;
+        }
+        loadCalendarMonth();
+      });
+
+      calNextBtn.addEventListener('click', () => {
+        calMonth += 1;
+        if (calMonth > 12) {
+          calMonth = 1;
+          calYear += 1;
+        }
+        loadCalendarMonth();
+      });
     })();
   </script>
 </body>
