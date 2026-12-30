@@ -50,7 +50,7 @@
     }
 
     .container {
-      max-width: 1360px;
+      max-width: 1460px;
       margin: 0 auto;
     }
 
@@ -174,7 +174,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1060px;
+      min-width: 1180px;
     }
 
     thead th {
@@ -260,6 +260,63 @@
     @keyframes gentlePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* P&L Cell */
+    .pnl-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 150px;
+    }
+
+    .pnl-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+    }
+
+    .pnl-tag.tag-live {
+      background: #d6eedf;
+      color: #155134;
+      border: 1px solid #a8d8bc;
+    }
+
+    .pnl-tag.tag-booked {
+      background: #f1eee8;
+      color: #5c574d;
+      border: 1px solid #dfd8cb;
+    }
+
+    .pnl-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pnl-pos {
+      color: #166534;
+    }
+
+    .pnl-neg {
+      color: #9f1d24;
+    }
+
+    .pnl-flat {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .pnl-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     tbody td {
@@ -519,6 +576,10 @@
           <span id="live-count-text">7 Strategies · Checking Live…</span>
         </div>
         <div class="meta-pill total-pill">
+          <span class="total-label">Today's Net P&amp;L</span>
+          <span class="total-val pnl-flat" id="total-pnl">₹0</span>
+        </div>
+        <div class="meta-pill total-pill">
           <span class="total-label">Total Capital</span>
           <span class="total-val" id="total-capital">₹0</span>
         </div>
@@ -533,6 +594,7 @@
               <th>#</th>
               <th>Website / Project &amp; Account</th>
               <th>Live Website Link</th>
+              <th>Today's P&amp;L</th>
               <th>Strategy Rule HTML File</th>
               <th>Capital (₹)</th>
             </tr>
@@ -954,10 +1016,18 @@
 
       loadInitial();
 
-      // Live Trade Status Polling (every 10 seconds)
+      // Live Trade Status & P&L Polling (every 10 seconds)
       const LIVE_STATUS_URL = '/api/live-status';
       const liveCountText = document.getElementById('live-count-text');
       const liveCountPill = document.getElementById('live-count-pill');
+      const totalPnlEl = document.getElementById('total-pnl');
+
+      function formatSignedINR(num) {
+        const val = Number.isFinite(num) ? num : 0;
+        const abs = Math.abs(val);
+        const sign = val > 0.005 ? '+' : (val < -0.005 ? '−' : '');
+        return sign + '₹' + formatINR(abs);
+      }
 
       for (const row of rows) {
         const head = row.querySelector('.project-head');
@@ -966,6 +1036,16 @@
           badge.className = 'live-badge';
           badge.innerHTML = '<span class="live-pulse"></span><span class="live-badge-label">LIVE TRADE</span>';
           head.appendChild(badge);
+        }
+        // Insert P&L column cell right after the Live Website Link cell (index 2)
+        if (!row.querySelector('.pnl-td')) {
+          const pnlTd = document.createElement('td');
+          pnlTd.className = 'pnl-td';
+          pnlTd.innerHTML = '<div class="pnl-cell"><span class="pnl-val pnl-flat">—</span></div>';
+          const cells = row.querySelectorAll('td');
+          if (cells[2]) {
+            cells[2].insertAdjacentElement('afterend', pnlTd);
+          }
         }
       }
 
@@ -977,11 +1057,16 @@
           const payload = await res.json();
           const map = payload && payload.strategies ? payload.strategies : {};
           let activeStrategies = 0;
+          let netDeskPnl = 0;
 
           for (const row of rows) {
             const id = row.dataset.strategyId;
-            const info = map[id];
-            const isLive = Boolean(info && info.liveTrade);
+            const info = map[id] || {};
+            const isLive = Boolean(info.liveTrade);
+            const livePnl = Number(info.livePnl || 0);
+            const bookedPnl = Number(info.bookedPnl || 0);
+            const hasBooked = Boolean(info.hasBooked) || Math.abs(bookedPnl) >= 0.01;
+
             row.classList.toggle('is-live-trade', isLive);
             const lbl = row.querySelector('.live-badge-label');
             if (lbl && isLive) {
@@ -989,6 +1074,31 @@
               lbl.textContent = cnt > 1 ? `LIVE TRADE (${cnt})` : 'LIVE TRADE';
             }
             if (isLive) activeStrategies += 1;
+
+            netDeskPnl += (isLive ? livePnl : 0) + (hasBooked ? bookedPnl : 0);
+
+            const pnlCell = row.querySelector('.pnl-cell');
+            if (pnlCell) {
+              if (isLive) {
+                const cls = livePnl > 0.005 ? 'pnl-pos' : (livePnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
+                let html = `<span class="pnl-tag tag-live">Live P&amp;L</span><span class="pnl-val ${cls}">${formatSignedINR(livePnl)}</span>`;
+                if (hasBooked && Math.abs(bookedPnl) >= 0.01) {
+                  html += `<span class="pnl-sub">Booked: ${formatSignedINR(bookedPnl)}</span>`;
+                }
+                pnlCell.innerHTML = html;
+              } else if (hasBooked) {
+                const cls = bookedPnl > 0.005 ? 'pnl-pos' : (bookedPnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
+                pnlCell.innerHTML = `<span class="pnl-tag tag-booked">Booked P&amp;L</span><span class="pnl-val ${cls}">${formatSignedINR(bookedPnl)}</span>`;
+              } else {
+                pnlCell.innerHTML = '<span class="pnl-val pnl-flat">—</span>';
+              }
+            }
+          }
+
+          if (totalPnlEl) {
+            totalPnlEl.textContent = formatSignedINR(netDeskPnl);
+            totalPnlEl.classList.remove('pnl-pos', 'pnl-neg', 'pnl-flat');
+            totalPnlEl.classList.add(netDeskPnl > 0.005 ? 'pnl-pos' : (netDeskPnl < -0.005 ? 'pnl-neg' : 'pnl-flat'));
           }
 
           if (liveCountText) {
