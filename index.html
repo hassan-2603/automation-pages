@@ -6,11 +6,10 @@
   <title>Trading Automations — Master Directory &amp; Strategy Rules</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f3ed;
-      --bg-accent: #efe9de;
       --card: #ffffff;
       --row-hover: #faf8f4;
       --border: #e7e1d5;
@@ -46,12 +45,12 @@
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding: 44px 24px 72px;
+      padding: 40px 24px 68px;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1360px;
       margin: 0 auto;
     }
 
@@ -62,8 +61,8 @@
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
-      padding-bottom: 26px;
-      margin-bottom: 28px;
+      padding-bottom: 24px;
+      margin-bottom: 26px;
       border-bottom: 1px solid var(--border-strong);
     }
 
@@ -76,7 +75,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .eyebrow::before {
@@ -89,16 +88,16 @@
 
     .masthead h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(34px, 4.2vw, 48px);
+      font-size: clamp(32px, 4vw, 46px);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .masthead p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--ink-soft);
       max-width: 600px;
       line-height: 1.55;
@@ -106,7 +105,7 @@
 
     .meta-strip {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -118,11 +117,35 @@
       background: var(--card);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      padding: 9px 15px;
+      padding: 10px 16px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--ink);
       box-shadow: 0 2px 6px rgba(23, 25, 30, 0.03);
+    }
+
+    .meta-pill.total-pill {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 18px;
+    }
+
+    .total-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .total-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .meta-dot {
@@ -151,7 +174,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 860px;
+      min-width: 1060px;
     }
 
     thead th {
@@ -162,8 +185,9 @@
       letter-spacing: 0.11em;
       color: var(--ink-muted);
       background: #fbfaf7;
-      padding: 16px 22px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
     }
 
     tbody tr {
@@ -180,48 +204,69 @@
     }
 
     tbody td {
-      padding: 20px 22px;
+      padding: 17px 18px;
       vertical-align: middle;
     }
 
     .col-index {
-      width: 64px;
+      width: 54px;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 20px;
       font-weight: 700;
       color: var(--gold);
     }
 
+    .project-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
     .project-name {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -0.01em;
-      margin-bottom: 4px;
+    }
+
+    .ac-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
     }
 
     .project-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     /* Live Website Link */
     .site-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       color: var(--navy);
       background: var(--navy-bg);
       border: 1px solid var(--navy-border);
       text-decoration: none;
-      padding: 8px 13px;
+      padding: 7.5px 12px;
       border-radius: 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       transition: all 0.16s ease;
-      word-break: break-all;
+      white-space: nowrap;
     }
 
     .site-link:hover {
@@ -232,26 +277,20 @@
     }
 
     /* Rule Document Links */
-    .rules-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
     .rule-link {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       color: var(--forest);
       background: var(--forest-bg);
       border: 1px solid var(--forest-border);
       text-decoration: none;
-      padding: 7.5px 13px;
+      padding: 7.5px 12px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
     .rule-link:hover {
@@ -289,6 +328,96 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
+    /* Capital Editor Cell */
+    .capital-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .capital-input-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .rupee-prefix {
+      position: absolute;
+      left: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .capital-input {
+      width: 148px;
+      padding: 7.5px 10px 7.5px 25px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fbfaf7;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .capital-input:focus {
+      background: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(154, 116, 56, 0.14);
+    }
+
+    .capital-input.dirty {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+    }
+
+    .save-btn {
+      padding: 7.5px 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .save-btn:hover {
+      background: #131b27;
+      border-color: #131b27;
+    }
+
+    .save-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .save-btn.saved-flash {
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+
+    .save-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--forest);
+      min-width: 44px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .save-status.show {
+      opacity: 1;
+    }
+
     .ico {
       width: 13px;
       height: 13px;
@@ -297,7 +426,7 @@
     }
 
     footer {
-      margin-top: 24px;
+      margin-top: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -309,10 +438,10 @@
 
     @media (max-width: 680px) {
       body {
-        padding: 28px 14px 48px;
+        padding: 26px 14px 48px;
       }
       tbody td, thead th {
-        padding: 15px 14px;
+        padding: 14px 12px;
       }
     }
   </style>
@@ -323,15 +452,16 @@
       <div>
         <div class="eyebrow">Trading Automations · Master Directory</div>
         <h1>Projects &amp; Strategy Rules</h1>
-        <p>Central desk directory linking each live trading terminal to its corresponding strategy rules and historical backtest reports.</p>
+        <p>Central desk directory linking each live trading terminal, account code, allocated capital, and strategy backtest report.</p>
       </div>
       <div class="meta-strip">
         <div class="meta-pill">
           <span class="meta-dot"></span>
-          <span>5 Strategies</span>
+          <span>7 Active Strategies</span>
         </div>
-        <div class="meta-pill">
-          <span>2 Strategy HTML Reports</span>
+        <div class="meta-pill total-pill">
+          <span class="total-label">Total Capital</span>
+          <span class="total-val" id="total-capital">₹0</span>
         </div>
       </div>
     </header>
@@ -341,124 +471,248 @@
         <table>
           <thead>
             <tr>
-              <th>No.</th>
-              <th>Website / Project Name</th>
+              <th>#</th>
+              <th>Website / Project &amp; Account</th>
               <th>Live Website Link</th>
               <th>Strategy Rule HTML File</th>
+              <th>Capital (₹)</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="strategy-tbody">
             <!-- 1. Sensex Live -->
-            <tr>
+            <tr data-strategy-id="sensex_live">
               <td class="col-index">01</td>
               <td>
-                <div class="project-name">Sensex Live</div>
+                <div class="project-head">
+                  <span class="project-name">Sensex Live</span>
+                  <span class="ac-badge">AC- 47000S60</span>
+                </div>
                 <div class="project-desc">SENSEX Momentum · Automated Options Terminal</div>
               </td>
               <td>
                 <a class="site-link" href="https://sensex-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span>https://sensex-frontend.vercel.app/</span>
+                  <span>sensex-frontend.vercel.app</span>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
               <td>
-                <div class="rules-stack">
-                  <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                    <span class="rule-badge">Report</span>
-                    <span>Strategy Report — Unique System</span>
-                  </a>
+                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Strategy Report — Unique System</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Sensex Live Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
                 </div>
               </td>
             </tr>
 
             <!-- 2. Sensex Squeeze -->
-            <tr>
+            <tr data-strategy-id="sensex_squeeze">
               <td class="col-index">02</td>
               <td>
-                <div class="project-name">Sensex Squeeze</div>
+                <div class="project-head">
+                  <span class="project-name">Sensex Squeeze</span>
+                  <span class="ac-badge">AC- 47000S24</span>
+                </div>
                 <div class="project-desc">Zebu MYNT Automated Squeeze Options Platform</div>
               </td>
               <td>
                 <a class="site-link" href="https://squeeze-frontendd.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span>https://squeeze-frontendd.vercel.app/</span>
+                  <span>squeeze-frontendd.vercel.app</span>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
               <td>
-                <div class="rules-stack">
-                  <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                    <span class="rule-badge">Report</span>
-                    <span>Strategy Report — Unique System</span>
-                  </a>
+                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Strategy Report — Unique System</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Sensex Squeeze Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
                 </div>
               </td>
             </tr>
 
-            <!-- 3. Overnight Bullet -->
-            <tr>
+            <!-- 3. Nifty Intraday -->
+            <tr data-strategy-id="nifty_intraday">
               <td class="col-index">03</td>
               <td>
-                <div class="project-name">Overnight Bullet</div>
+                <div class="project-head">
+                  <span class="project-name">Nifty Intraday</span>
+                  <span class="ac-badge">AC- 47000S7</span>
+                </div>
+                <div class="project-desc">NIFTY Intraday · Automated Options Platform</div>
+              </td>
+              <td>
+                <a class="site-link" href="https://squeeze-frontendd.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <span>squeeze-frontendd.vercel.app</span>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </td>
+              <td>
+                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Strategy Report — Unique System</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Nifty Intraday Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 4. Overnight Bullet -->
+            <tr data-strategy-id="overnight_bullet">
+              <td class="col-index">04</td>
+              <td>
+                <div class="project-head">
+                  <span class="project-name">Overnight Bullet</span>
+                  <span class="ac-badge">AC- 47000S34</span>
+                </div>
                 <div class="project-desc">NIFTY &amp; SENSEX Overnight Trading Terminal</div>
               </td>
               <td>
                 <a class="site-link" href="https://overnight-bullet-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span>https://overnight-bullet-frontend.vercel.app/</span>
+                  <span>overnight-bullet-frontend.vercel.app</span>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
               <td>
-                <div class="rules-stack">
-                  <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                    <span class="rule-badge">Report</span>
-                    <span>Strategy Report — Unique System</span>
-                  </a>
+                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Strategy Report — Unique System</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Overnight Bullet Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
                 </div>
               </td>
             </tr>
 
-            <!-- 4. Zero to Hero -->
-            <tr>
-              <td class="col-index">04</td>
+            <!-- 5. Overnight Sensex 9:20 -->
+            <tr data-strategy-id="overnight_sensex_920">
+              <td class="col-index">05</td>
               <td>
-                <div class="project-name">Zero to Hero</div>
+                <div class="project-head">
+                  <span class="project-name">Overnight Sensex 9:20</span>
+                  <span class="ac-badge">AC- 47000S35</span>
+                </div>
+                <div class="project-desc">SENSEX 9:20 Overnight · Automated Trading Terminal</div>
+              </td>
+              <td>
+                <a class="site-link" href="https://overnight-bullet-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <span>overnight-bullet-frontend.vercel.app</span>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </td>
+              <td>
+                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Strategy Report — Unique System</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Overnight Sensex 9:20 Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 6. Zero to Hero -->
+            <tr data-strategy-id="zero_to_hero">
+              <td class="col-index">06</td>
+              <td>
+                <div class="project-head">
+                  <span class="project-name">Zero to Hero</span>
+                  <span class="ac-badge">AC- 47000S36</span>
+                </div>
                 <div class="project-desc">Expiry-Day Option Buying · NIFTY &amp; SENSEX</div>
               </td>
               <td>
                 <a class="site-link" href="https://zero-hero-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span>https://zero-hero-frontend.vercel.app/</span>
+                  <span>zero-hero-frontend.vercel.app</span>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
               <td>
-                <div class="rules-stack">
-                  <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                    <span class="rule-badge">Report</span>
-                    <span>Strategy Report — Unique System</span>
-                  </a>
+                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Strategy Report — Unique System</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Zero to Hero Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
                 </div>
               </td>
             </tr>
 
-            <!-- 5. Intraday Option -->
-            <tr>
-              <td class="col-index">05</td>
+            <!-- 7. Intraday Option -->
+            <tr data-strategy-id="intraday_option">
+              <td class="col-index">07</td>
               <td>
-                <div class="project-name">Intraday Option</div>
+                <div class="project-head">
+                  <span class="project-name">Intraday Option</span>
+                  <span class="ac-badge">AC- 47000S25</span>
+                </div>
                 <div class="project-desc">MYNT Desk · Intraday Option Buying Execution</div>
               </td>
               <td>
                 <a class="site-link" href="https://option-intra-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  <span>https://option-intra-frontend.vercel.app/</span>
+                  <span>option-intra-frontend.vercel.app</span>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
               <td>
-                <div class="rules-stack">
-                  <a class="rule-link rule-alt" href="rules/Intraday_Option_Buying_Final.html" target="_blank" rel="noopener noreferrer">
-                    <span class="rule-badge">Report</span>
-                    <span>Intraday Option Buying Final (2024–2026)</span>
-                  </a>
+                <a class="rule-link rule-alt" href="rules/Intraday_Option_Buying_Final.html" target="_blank" rel="noopener noreferrer">
+                  <span class="rule-badge">Report</span>
+                  <span>Intraday Option Buying Final (2024–2026)</span>
+                </a>
+              </td>
+              <td>
+                <div class="capital-cell">
+                  <div class="capital-input-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input class="capital-input" type="text" inputmode="decimal" value="0" aria-label="Intraday Option Capital" />
+                  </div>
+                  <button type="button" class="save-btn">Save</button>
+                  <span class="save-status">Saved</span>
                 </div>
               </td>
             </tr>
@@ -468,9 +722,179 @@
     </main>
 
     <footer>
-      <span>All links open in a new tab. Strategy HTML documents are self-hosted alongside this directory.</span>
-      <span>Hosted independently on Contabo · automation-pages</span>
+      <span>Capital values default to ₹0 and persist on the server once saved until you update them again.</span>
+      <span id="sync-note">Hosted independently on Contabo · automation-pages</span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'automation_pages_capitals_v1';
+      const API_URL = '/api/capitals';
+      const rows = Array.from(document.querySelectorAll('tr[data-strategy-id]'));
+      const totalEl = document.getElementById('total-capital');
+      const state = {};
+
+      function parseAmount(raw) {
+        const cleaned = String(raw ?? '').replace(/[^0-9.]/g, '');
+        const num = parseFloat(cleaned);
+        if (!Number.isFinite(num) || num < 0) return 0;
+        return Math.round(num * 100) / 100;
+      }
+
+      function formatINR(num) {
+        const val = Number.isFinite(num) ? num : 0;
+        const hasDecimals = Math.abs(val % 1) > 1e-6;
+        return val.toLocaleString('en-IN', {
+          minimumFractionDigits: hasDecimals ? 2 : 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function updateTotal() {
+        let sum = 0;
+        for (const row of rows) {
+          const id = row.dataset.strategyId;
+          sum += Number(state[id] || 0);
+        }
+        totalEl.textContent = '₹' + formatINR(sum);
+      }
+
+      function applyStateToUI(data) {
+        for (const row of rows) {
+          const id = row.dataset.strategyId;
+          const val = parseAmount(data && data[id] !== undefined ? data[id] : 0);
+          state[id] = val;
+          const input = row.querySelector('.capital-input');
+          input.value = formatINR(val);
+          input.classList.remove('dirty');
+        }
+        updateTotal();
+      }
+
+      function readLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function writeLocal(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      async function loadInitial() {
+        const localData = readLocal();
+        applyStateToUI(localData);
+
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          try {
+            const res = await fetch(API_URL, { cache: 'no-store' });
+            if (res.ok) {
+              const serverData = await res.json();
+              if (serverData && typeof serverData === 'object') {
+                applyStateToUI(serverData);
+                writeLocal(state);
+              }
+            }
+          } catch {
+            // fallback cleanly to localStorage
+          }
+        }
+      }
+
+      async function saveRow(row) {
+        const id = row.dataset.strategyId;
+        const input = row.querySelector('.capital-input');
+        const btn = row.querySelector('.save-btn');
+        const statusEl = row.querySelector('.save-status');
+
+        const val = parseAmount(input.value);
+        state[id] = val;
+        input.value = formatINR(val);
+        input.classList.remove('dirty');
+        writeLocal(state);
+        updateTotal();
+
+        btn.disabled = true;
+        try {
+          if (location.protocol === 'http:' || location.protocol === 'https:') {
+            const res = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id, value: val })
+            });
+            if (res.ok) {
+              const updated = await res.json();
+              if (updated && typeof updated === 'object') {
+                for (const r of rows) {
+                  const rid = r.dataset.strategyId;
+                  if (updated[rid] !== undefined) {
+                    state[rid] = parseAmount(updated[rid]);
+                  }
+                }
+                writeLocal(state);
+                updateTotal();
+              }
+            }
+          }
+        } catch {
+          // already saved in localStorage
+        } finally {
+          btn.disabled = false;
+          btn.classList.add('saved-flash');
+          statusEl.classList.add('show');
+          setTimeout(() => {
+            btn.classList.remove('saved-flash');
+            statusEl.classList.remove('show');
+          }, 1600);
+        }
+      }
+
+      for (const row of rows) {
+        const id = row.dataset.strategyId;
+        const input = row.querySelector('.capital-input');
+        const btn = row.querySelector('.save-btn');
+
+        input.addEventListener('focus', () => {
+          const current = parseAmount(input.value);
+          input.value = current === 0 ? '' : String(current);
+          input.select();
+        });
+
+        input.addEventListener('input', () => {
+          const val = parseAmount(input.value);
+          if (val !== (state[id] || 0)) {
+            input.classList.add('dirty');
+          } else {
+            input.classList.remove('dirty');
+          }
+        });
+
+        input.addEventListener('blur', () => {
+          const val = parseAmount(input.value);
+          input.value = formatINR(val);
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            saveRow(row);
+            input.blur();
+          }
+        });
+
+        btn.addEventListener('click', () => saveRow(row));
+      }
+
+      loadInitial();
+    })();
+  </script>
 </body>
 </html>
