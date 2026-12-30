@@ -192,7 +192,7 @@
 
     tbody tr {
       border-bottom: 1px solid var(--border);
-      transition: background-color 0.16s ease;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     tbody tr:last-child {
@@ -201,6 +201,65 @@
 
     tbody tr:hover {
       background-color: var(--row-hover);
+    }
+
+    /* Active Live Trade Row Highlight (Rich Forest Emerald, No Neon) */
+    tbody tr.is-live-trade {
+      background-color: #edf7f1;
+      box-shadow: inset 4px 0 0 #1f6b47;
+    }
+
+    tbody tr.is-live-trade:hover {
+      background-color: #e3f2e9;
+    }
+
+    tbody tr.is-live-trade .col-index {
+      color: #1a5c3c;
+    }
+
+    tbody tr.is-live-trade .site-link {
+      background: #1e5c3e;
+      border-color: #1e5c3e;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(30, 92, 62, 0.22);
+    }
+
+    tbody tr.is-live-trade .site-link:hover {
+      background: #16462f;
+      border-color: #16462f;
+      color: #ffffff;
+    }
+
+    .live-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #155134;
+      background: #d6eedf;
+      border: 1px solid #a8d8bc;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    tbody tr.is-live-trade .live-badge {
+      display: inline-flex;
+    }
+
+    .live-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1f7a4c;
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     tbody td {
@@ -455,9 +514,9 @@
         <p>Central desk directory linking each live trading terminal, account code, allocated capital, and strategy backtest report.</p>
       </div>
       <div class="meta-strip">
-        <div class="meta-pill">
+        <div class="meta-pill" id="live-count-pill">
           <span class="meta-dot"></span>
-          <span>7 Active Strategies</span>
+          <span id="live-count-text">7 Strategies · Checking Live…</span>
         </div>
         <div class="meta-pill total-pill">
           <span class="total-label">Total Capital</span>
@@ -894,6 +953,62 @@
       }
 
       loadInitial();
+
+      // Live Trade Status Polling (every 10 seconds)
+      const LIVE_STATUS_URL = '/api/live-status';
+      const liveCountText = document.getElementById('live-count-text');
+      const liveCountPill = document.getElementById('live-count-pill');
+
+      for (const row of rows) {
+        const head = row.querySelector('.project-head');
+        if (head && !head.querySelector('.live-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'live-badge';
+          badge.innerHTML = '<span class="live-pulse"></span><span class="live-badge-label">LIVE TRADE</span>';
+          head.appendChild(badge);
+        }
+      }
+
+      async function pollLiveStatus() {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        try {
+          const res = await fetch(LIVE_STATUS_URL, { cache: 'no-store' });
+          if (!res.ok) return;
+          const payload = await res.json();
+          const map = payload && payload.strategies ? payload.strategies : {};
+          let activeStrategies = 0;
+
+          for (const row of rows) {
+            const id = row.dataset.strategyId;
+            const info = map[id];
+            const isLive = Boolean(info && info.liveTrade);
+            row.classList.toggle('is-live-trade', isLive);
+            const lbl = row.querySelector('.live-badge-label');
+            if (lbl && isLive) {
+              const cnt = Number(info.openCount || 1);
+              lbl.textContent = cnt > 1 ? `LIVE TRADE (${cnt})` : 'LIVE TRADE';
+            }
+            if (isLive) activeStrategies += 1;
+          }
+
+          if (liveCountText) {
+            liveCountText.textContent =
+              activeStrategies > 0
+                ? `${activeStrategies} Live Trade${activeStrategies > 1 ? 's' : ''} Running`
+                : '7 Strategies · No Live Trade';
+          }
+          if (liveCountPill) {
+            liveCountPill.style.borderColor = activeStrategies > 0 ? '#a8d8bc' : '';
+            liveCountPill.style.background = activeStrategies > 0 ? '#edf7f1' : '';
+            liveCountPill.style.color = activeStrategies > 0 ? '#155134' : '';
+          }
+        } catch {
+          // keep last known status silently
+        }
+      }
+
+      pollLiveStatus();
+      setInterval(pollLiveStatus, 10000);
     })();
   </script>
 </body>
