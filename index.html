@@ -159,6 +159,100 @@
       font-size: 15px;
     }
 
+    .top-report-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px rgba(31, 43, 61, 0.14);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .top-report-btn:hover {
+      background: #121a26;
+      border-color: #121a26;
+      transform: translateY(-1px);
+    }
+
+    /* Risk / Reward (SL & Target) Cell */
+    .rr-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 220px;
+    }
+
+    .rr-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .rr-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .rr-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .rr-tag.tag-sl {
+      background: #fce8e8;
+      color: #9f1d24;
+      border: 1px solid #f3c4c6;
+    }
+
+    .rr-tag.tag-c2c {
+      background: #fbf3e2;
+      color: #8a5614;
+      border: 1px solid #e6cf9f;
+    }
+
+    .rr-tag.tag-tgt {
+      background: #e6f4ec;
+      color: #155134;
+      border: 1px solid #b8dfca;
+    }
+
+    .rr-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .rr-amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .rr-muted {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
     .total-label {
       font-size: 10px;
       font-weight: 700;
@@ -599,6 +693,10 @@
         <p>Central desk directory linking each live trading terminal, account code, allocated capital, and strategy backtest report.</p>
       </div>
       <div class="meta-strip">
+        <a class="top-report-btn" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Strategy Report</span>
+        </a>
         <div class="meta-pill" id="live-count-pill">
           <span class="meta-dot"></span>
           <span id="live-count-text">7 Strategies · Checking Live…</span>
@@ -633,7 +731,7 @@
               <th>Website / Project &amp; Account</th>
               <th>Live Website Link</th>
               <th>Today's P&amp;L</th>
-              <th>Strategy Rule HTML File</th>
+              <th>SL &amp; Target (Risk / Reward)</th>
               <th>Capital (₹)</th>
             </tr>
           </thead>
@@ -654,11 +752,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Strategy Report — Unique System</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -688,11 +783,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Strategy Report — Unique System</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -722,11 +814,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Strategy Report — Unique System</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -756,11 +845,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Strategy Report — Unique System</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -790,11 +876,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Strategy Report — Unique System</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -824,11 +907,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link" href="rules/Strategy_Report_Unique_System.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Strategy Report — Unique System</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -858,11 +938,8 @@
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </td>
-              <td>
-                <a class="rule-link rule-alt" href="rules/Intraday_Option_Buying_Final.html" target="_blank" rel="noopener noreferrer">
-                  <span class="rule-badge">Report</span>
-                  <span>Intraday Option Buying Final (2024–2026)</span>
-                </a>
+              <td class="rr-td">
+                <div class="rr-cell"><span class="rr-muted">—</span></div>
               </td>
               <td>
                 <div class="capital-cell">
@@ -1145,6 +1222,56 @@
                 );
               }
               pnlCell.innerHTML = lines.length > 0 ? lines.join('') : '<span class="pnl-val pnl-flat">—</span>';
+            }
+
+            const rrCell = row.querySelector('.rr-cell');
+            if (rrCell) {
+              const isIntraday = info.isIntraday !== false;
+              if (!isIntraday) {
+                rrCell.innerHTML = isLive
+                  ? '<span class="rr-muted">Overnight Hold</span>'
+                  : '<span class="rr-muted">—</span>';
+              } else if (!isLive) {
+                rrCell.innerHTML = '<span class="rr-muted">—</span>';
+              } else {
+                const rrLines = [];
+                const isC2C = Boolean(info.isCostToCost);
+                const slPrice = info.slPrice !== null && info.slPrice !== undefined ? Number(info.slPrice) : null;
+                const slHitPnl = info.slHitPnl !== null && info.slHitPnl !== undefined ? Number(info.slHitPnl) : null;
+                const tgtPrice = info.targetPrice !== null && info.targetPrice !== undefined ? Number(info.targetPrice) : null;
+                const tgtHitPnl = info.targetHitPnl !== null && info.targetHitPnl !== undefined ? Number(info.targetHitPnl) : null;
+
+                if (isC2C) {
+                  const pTxt = slPrice !== null ? `₹${formatINR(slPrice)}` : '';
+                  const amtTxt = slHitPnl !== null && Math.abs(slHitPnl) >= 1 ? formatSignedINR(slHitPnl) : '₹0';
+                  const amtCls = slHitPnl !== null && slHitPnl > 0.005 ? 'pnl-pos' : (slHitPnl !== null && slHitPnl < -0.005 ? 'pnl-neg' : 'pnl-flat');
+                  rrLines.push(
+                    `<div class="rr-line"><span class="rr-left"><span class="rr-tag tag-c2c">SL · Cost to Cost</span><span class="rr-price">${pTxt}</span></span><span class="rr-amt ${amtCls}">${amtTxt}</span></div>`
+                  );
+                } else if (slPrice !== null || slHitPnl !== null) {
+                  const pTxt = slPrice !== null ? `₹${formatINR(slPrice)}` : '—';
+                  const amtTxt = slHitPnl !== null ? formatSignedINR(slHitPnl) : '—';
+                  const amtCls = slHitPnl !== null && slHitPnl < -0.005 ? 'pnl-neg' : (slHitPnl !== null && slHitPnl > 0.005 ? 'pnl-pos' : 'pnl-flat');
+                  rrLines.push(
+                    `<div class="rr-line"><span class="rr-left"><span class="rr-tag tag-sl">SL</span><span class="rr-price">${pTxt}</span></span><span class="rr-amt ${amtCls}">${amtTxt}</span></div>`
+                  );
+                }
+
+                if (tgtPrice !== null || tgtHitPnl !== null) {
+                  const pTxt = tgtPrice !== null ? `₹${formatINR(tgtPrice)}` : '—';
+                  const amtTxt = tgtHitPnl !== null ? formatSignedINR(tgtHitPnl) : '—';
+                  const amtCls = tgtHitPnl !== null && tgtHitPnl > 0.005 ? 'pnl-pos' : 'pnl-flat';
+                  rrLines.push(
+                    `<div class="rr-line"><span class="rr-left"><span class="rr-tag tag-tgt">TGT</span><span class="rr-price">${pTxt}</span></span><span class="rr-amt ${amtCls}">${amtTxt}</span></div>`
+                  );
+                } else if (rrLines.length > 0) {
+                  rrLines.push(
+                    `<div class="rr-line"><span class="rr-left"><span class="rr-tag tag-tgt">TGT</span><span class="rr-price">Trail / 15:15</span></span><span class="rr-amt pnl-flat">—</span></div>`
+                  );
+                }
+
+                rrCell.innerHTML = rrLines.length > 0 ? rrLines.join('') : '<span class="rr-muted">Pending SL/TGT</span>';
+              }
             }
           }
 
